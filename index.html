@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="F&S.COL — Fragrance & Sportswear. Moda y fragancias.">
+<title>F&S.COL — Fragrance & Sportswear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#101010;--white:#f7f6f2;--gray:#777;--line:#deddd8;--accent:#b5a68c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--black);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}
+.topline{background:#111;color:#f8f7f3;text-align:center;padding:10px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+header{height:76px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(247,246,242,.96);backdrop-filter:blur(12px);z-index:20}
+.logo{font-size:21px;letter-spacing:3px;font-weight:600}.logo span{font-weight:300}
+nav{display:flex;gap:27px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
+.nav-cta{border-bottom:1px solid;padding-bottom:4px}
+.hero{min-height:calc(100vh - 105px);display:grid;grid-template-columns: .88fr 1.12fr;padding:30px 5.5%;gap:4%;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:4% 0}
+.eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#777;margin-bottom:24px}
+h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(58px,8vw,108px);line-height:.94;letter-spacing:-3px;margin:0 0 25px}
+h1 em{font-style:italic;color:#8f806b}
+.hero-copy p{font-size:12px;line-height:2;color:#666;max-width:350px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;background:#111;color:#fff;padding:16px 22px;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;margin-top:24px;width:max-content;transition:.25s}
+.btn:hover{background:#756653}
+.hero-photo{position:relative;min-height:540px;background:#d6d3cd;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:grayscale(18%)}
+.photo-caption{position:absolute;bottom:20px;left:20px;background:rgba(247,246,242,.9);padding:12px 14px;font-size:8px;letter-spacing:2px;text-transform:uppercase}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;overflow:hidden;text-align:center;font-family:'Playfair Display',serif;font-size:15px;letter-spacing:3px}
+section{padding:90px 5.5%}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px;gap:20px}
+.index{font-size:9px;letter-spacing:2px;color:#8b806f;text-transform:uppercase}
+h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(37px,5vw,65px);letter-spacing:-1.5px;margin:12px 0 0}
+.section-desc{font-size:11px;line-height:1.9;color:#777;max-width:270px}
+.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{display:block}
+.tile-img{height:390px;position:relative;overflow:hidden;background:#e1dfda}
+.tile-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s;filter:grayscale(12%)}
+.tile:hover .tile-img img{transform:scale(1.045)}
+.tile-img .tile-num{position:absolute;top:14px;left:14px;font-size:9px;letter-spacing:2px;background:#f7f6f2;padding:9px 10px}
+.tile-meta{padding:17px 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tile-meta h3{font-family:'Playfair Display',serif;font-weight:400;font-size:22px;margin:0}
+.tile-meta span{font-size:8px;letter-spacing:1.4px;text-transform:uppercase;color:#777}
+.tile p{font-size:10px;color:#777;line-height:1.8;margin:5px 0}
+.dark-section{background:#111;color:#f7f6f2}
+.dark-section .section-desc{color:#aaa}.dark-section .index{color:#b9a88f}
+.perfume-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.perfume-feature{height:550px;position:relative;overflow:hidden;background:#2d2b28}
+.perfume-feature img{width:100%;height:100%;object-fit:cover;filter:grayscale(10%);opacity:.88}
+.perfume-feature .overlay{position:absolute;inset:auto 0 0;padding:35px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.overlay small{font-size:9px;letter-spacing:2px;text-transform:uppercase}.overlay h3{font:400 38px 'Playfair Display',serif;margin:10px 0}
+.perfume-side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.perfume-mini{position:relative;overflow:hidden;min-height:260px;background:#333}
+.perfume-mini img{width:100%;height:100%;position:absolute;object-fit:cover;opacity:.8}
+.perfume-mini div{position:absolute;bottom:20px;left:22px}
+.perfume-mini small{font-size:8px;letter-spacing:2px;text-transform:uppercase}.perfume-mini h3{font:400 28px 'Playfair Display',serif;margin:7px 0}
+.statement{text-align:center;padding:105px 7%}
+.statement .index{letter-spacing:3px}
+.statement h2{font-size:clamp(42px,7vw,85px);line-height:1.08;margin:25px auto;max-width:900px}
+.statement h2 em{font-style:italic;color:#92816b}
+.statement p{max-width:520px;margin:0 auto;color:#777;font-size:11px;line-height:2}
+.contact{background:#e8e5de;text-align:center;padding:85px 6%}
+.contact h2{font-size:clamp(40px,6vw,72px)}
+.contact p{color:#666;font-size:11px;line-height:1.9}
+footer{padding:27px 5.5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);font-size:8px;letter-spacing:1.7px;color:#777}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#111;color:white;padding:15px 19px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;z-index:30;box-shadow:0 5px 20px #0002}
+@media(max-width:760px){header{height:65px;padding:0 5%}.logo{font-size:18px;letter-spacing:2px}nav{gap:12px;font-size:8px;letter-spacing:.6px}.hero{grid-template-columns:1fr;padding:22px 5%;min-height:0}.hero-copy{padding:45px 0 25px}.hero-photo{min-height:440px}.section-head{align-items:start;flex-direction:column}section{padding:65px 5%}.collection{grid-template-columns:1fr 1fr;gap:12px}.tile-img{height:270px}.tile-meta h3{font-size:18px}.tile-meta{align-items:start;flex-direction:column}.perfume-grid{grid-template-columns:1fr}.perfume-feature{height:430px}.perfume-side{grid-template-columns:1fr 1fr;grid-template-rows:240px}.perfume-mini{min-height:240px}.perfume-mini h3{font-size:21px}.statement{padding:75px 5%}}
+@media(max-width:420px){nav{gap:8px}.collection{grid-template-columns:1fr}.tile-img{height:360px}.perfume-side{grid-template-columns:1fr;grid-template-rows:220px 220px}}
+</style>
+</head>
+<body>
+<div class="topline">F&S.COL · Fragrance & Sportswear · Colombia</div>
+<header>
+<a class="logo" href="#inicio">F<span>&</span>S.COL</a>
+<nav><a href="#sportswear">Sportswear</a><a href="#fragrance">Fragrance</a><a class="nav-cta" href="#contacto">Contact</a></nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+<div class="hero-copy">
+<div class="eyebrow">Fragrance & Sportswear · Curated for you</div>
+<h1>Define<br>your <em>essence.</em></h1>
+<p>Una identidad, dos formas de expresarla. Descubre prendas seleccionadas y fragancias que acompañan tu estilo.</p>
+<a class="btn" href="#sportswear">Explore the collection <span>↗</span></a>
+</div>
+<div class="hero-photo">
+<img src="https://images.unsplash.com/photo-1523398002811-999ca8atea1?auto=format&fit=crop&w=1400&q=85" alt="Editorial streetwear fashion"/>
+<div class="photo-caption">SCENT YOUR STYLE. MOVE YOUR WAY.</div>
+</div>
+</section>
+<div class="marquee">FASHION · FRAGRANCE · YOUR IDENTITY · F&S.COL</div>
+<section id="sportswear">
+<div class="section-head"><div><div class="index">01 / The wardrobe</div><h2>Sportswear edit</h2></div><p class="section-desc">Piezas urbanas, esenciales y drops especiales pensados para elevar tu estilo.</p></div>
+<div class="collection">
+<a class="tile" href="https://wa.me/573117679148?text=Hola%20F%26S.COL%2C%20quiero%20consultar%20hoodies%20y%20sudaderas">
+<div class="tile-img"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="Sudadera hoodie"/><span class="tile-num">01</span></div><div class="tile-meta"><h3>Hoodies & Sweats</h3><span>Street essentials ↗</span></div><p>Comodidad, siluetas y estilo para todos los días.</p></a>
+<a class="tile" href="https://wa.me/573117679148?text=Hola%20F%26S.COL%2C%20quiero%20consultar%20conjuntos%20y%20camisetas">
+<div class="tile-img"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Camiseta de estilo minimalista"/><span class="tile-num">02</span></div><div class="tile-meta"><h3>Tops & Essentials</h3><span>Everyday movement ↗</span></div><p>Prendas versátiles que se adaptan a tu ritmo.</p></a>
+<a class="tile" href="https://wa.me/573117679148?text=Hola%20F%26S.COL%2C%20quiero%20informaci%C3%B3n%20sobre%20drops">
+<div class="tile-img"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Moda streetwear editorial"/><span class="tile-num">03</span></div><div class="tile-meta"><h3>Exclusive drops</h3><span>Limited pieces ↗</span></div><p>Lanzamientos especiales. Reserva con anticipación.</p></a>
+</div>
+</section>
+<section class="dark-section" id="fragrance">
+<div class="section-head"><div><div class="index">02 / The fragrance</div><h2>Find your scent</h2></div><p class="section-desc">La perfumería sigue en pie y hace parte de F&S.COL. Aromas para cada esencia.</p></div>
+<div class="perfume-grid">
+<a class="perfume-feature" href="https://wa.me/573117679148?text=Hola%20F%26S.COL%2C%20quiero%20ver%20perfumes"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=85" alt="Perfumería"/><div class="overlay"><small>Explore the fragrance collection</small><h3>Perfume is a statement.</h3></div></a>
+<div class="perfume-side">
+<a class="perfume-mini" href="https://wa.me/573117679148?text=Hola%20F%26S.COL%2C%20perfumes%20masculinos"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85" alt="Perfumes masculinos"/><div><small>01 / For him</small><h3>Masculine</h3></div></a>
+<a class="perfume-mini" href="https://wa.me/573117679148?text=Hola%20F%26S.COL%2C%20perfumes%20femeninos"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=85" alt="Perfumes femeninos" onerror="this.src='https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85'"/><div><small>02 / For her & unisex</small><h3>Distinctive</h3></div></a>
+</div>
+</div>
+</section>
+<section class="statement">
+<div class="index">F&S.COL / Our philosophy</div>
+<h2>Lo esencial<br><em>es para todos.</em></h2>
+<p>Moda y fragancia en un mismo universo. Consulta referencias, precios, disponibilidad, tiempos de entrega y formas de reservar directamente con nosotros.</p>
+</section>
+<section class="contact" id="contacto">
+<div class="index">03 / Get in touch</div><h2>Your next favorite<br>is waiting.</h2>
+<p>Escríbenos para recibir información y realizar tu pedido.</p>
+<a class="btn" href="https://wa.me/573117679148?text=Hola%20F%26S.COL%2C%20quiero%20hacer%20un%20pedido">Contact F&S.COL ↗</a>
+</section>
+</main>
+<footer><span>© 2026 F&S.COL · FRAGRANCE & SPORTSWEAR</span><span>SCENT YOUR STYLE. MOVE YOUR WAY.</span></footer>
+<a class="whatsapp" href="https://wa.me/573117679148?text=Hola%20F%26S.COL">WhatsApp ↗</a>
+</body></html>
