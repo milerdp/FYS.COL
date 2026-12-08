@@ -196,6 +196,30 @@ footer a{color:#fff;text-shadow:0 1px 6px #000}
 .drop-size-option.is-selected{background:#e4ddd1;border-color:#e4ddd1;color:#171715}
 @media(max-width:600px){.drop-product-options{padding:13px}.drop-size-option{min-width:40px}}
 
+
+/* Carrito F&S.COL */
+.cart-fab{position:fixed;right:22px;bottom:22px;z-index:10000;background:#f4f1ea;color:#080808;border:0;padding:14px 18px;font-weight:700;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 30px #0008}
+.cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:50%;background:#080808;color:#fff;font-size:11px}
+.cart-add-button{width:100%;margin-top:12px;padding:14px;background:#f4f1ea;color:#080808;border:0;font-weight:700;letter-spacing:.12em;cursor:pointer}
+.cart-layer{position:fixed;inset:0;z-index:10001;display:none}
+.cart-layer.is-open{display:block}
+.cart-shade{position:absolute;inset:0;background:#000b}
+.cart-panel{position:absolute;right:0;top:0;height:100%;width:min(480px,100%);overflow:auto;background:#111;color:#f4f1ea;padding:28px 22px 40px;border-left:1px solid #444}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.cart-head h2{font-size:34px}
+.cart-close{background:none;color:#fff;border:1px solid #555;font-size:24px;width:40px;height:40px;cursor:pointer}
+.cart-line{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid #383838}
+.cart-line img{width:74px;height:92px;object-fit:cover;background:#222}
+.cart-line h3{font-size:14px;margin:0 0 7px}
+.cart-line p{font-size:11px;color:#bbb;margin:0 0 10px;line-height:1.5}
+.cart-line-actions{display:flex;gap:8px;align-items:center}
+.cart-line-actions button{background:#242424;color:#fff;border:1px solid #555;padding:6px 10px;cursor:pointer}
+.cart-remove{margin-left:auto!important;color:#e5b7b7!important}
+.cart-empty{color:#aaa;line-height:1.7;padding:28px 0}
+.cart-checkout{display:block;width:100%;padding:16px;margin-top:22px;background:#f4f1ea;color:#080808;border:0;font-weight:700;letter-spacing:.1em;cursor:pointer}
+.cart-help{font-size:11px;color:#aaa;line-height:1.6;margin-top:12px}
+@media(max-width:600px){.cart-fab{right:12px;bottom:12px}.cart-panel{padding:22px 16px}}
+
 </style>
 </head>
 <body>
@@ -305,11 +329,7 @@ footer a{color:#fff;text-shadow:0 1px 6px #000}
 <section class="contact" id="contact">
 <p class="eyebrow">F&amp;S.COL — Get in touch</p>
 <h2>Make it<br/><em>your own.</em></h2>
-<p>¿Tienes dudas o quieres realizar un pedido? Escríbenos por Instagram o WhatsApp. Trabajamos bajo encargo.</p>
-<div class="contact-actions">
-<a href="https://www.instagram.com/fys.col/" rel="noopener" target="_blank">Instagram @fys.col ↗</a>
-<a href="https://wa.me/573117679148" rel="noopener" target="_blank">WhatsApp ↗</a>
-</div>
+<p>Explora el catálogo, agrega tus productos al carrito y finaliza tu compra desde allí. El carrito enviará automáticamente el resumen del pedido a nuestro WhatsApp.</p>
 </section>
 </main>
 <footer><span>© F&amp;S.COL — Fragrance &amp; Sportswear</span><a href="https://www.instagram.com/fys.col/" rel="noopener" target="_blank">@fys.col ↗</a><span>Colombia</span></footer>
@@ -347,7 +367,6 @@ footer a{color:#fff;text-shadow:0 1px 6px #000}
     </div>
     <div class="hoodie-gallery-controls">
       <button type="button" id="hoodie-turn-button">ROTAR PRENDA ↻</button>
-      <a href="https://www.instagram.com/fys.col/" target="_blank" rel="noopener">CONSULTAR / PEDIR ↗</a>
     </div>
     <p class="hoodie-gallery-note">Los demás modelos se añadirán aquí a medida que se incorporen al catálogo.</p>
   </section>
@@ -366,14 +385,21 @@ footer a{color:#fff;text-shadow:0 1px 6px #000}
     </div>
     <div class="drop-gallery-actions"><button type="button" class="secondary" id="drop-gallery-prev">← ANTERIOR</button><button type="button" id="drop-gallery-rotate">VISTA 3D ↻</button><button type="button" class="secondary" id="drop-gallery-next">SIGUIENTE →</button></div>
     <div class="drop-order-actions" id="drop-order-actions" hidden>
-      <span class="drop-option-label">Realizar pedido con talla seleccionada</span>
-      <div class="drop-gallery-actions">
-        <a id="drop-order-whatsapp" href="https://wa.me/573117679148" target="_blank" rel="noopener">PEDIR POR WHATSAPP ↗</a>
-        <a class="secondary" id="drop-order-instagram" href="https://ig.me/m/fys.col" target="_blank" rel="noopener">PEDIR POR INSTAGRAM ↗</a>
-      </div>
-      <p class="drop-order-note" id="drop-order-note" aria-live="polite">Por Instagram copiaremos los datos del pedido para que puedas pegarlos en el chat.</p>
-    </div>
+<button type="button" class="cart-add-button" id="drop-add-cart">AÑADIR AL CARRITO +</button>
+</div>
   </section>
+</div>
+
+
+<button class="cart-fab" type="button" id="cart-open" aria-label="Abrir carrito">MI CARRITO <span class="cart-count" id="cart-count">0</span></button>
+<div class="cart-layer" id="cart-layer" aria-hidden="true">
+  <div class="cart-shade" id="cart-shade"></div>
+  <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Tu carrito</h2><button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito">×</button></div>
+    <div id="cart-items"><p class="cart-empty">Tu carrito está vacío. Explora los Drops y agrega tus prendas favoritas.</p></div>
+    <button class="cart-checkout" id="cart-checkout" type="button">FINALIZAR COMPRA ↗</button>
+    <p class="cart-help">Al finalizar la compra, enviaremos el resumen de tu pedido a WhatsApp para confirmar precio y envío. Puedes pagar a Nequi al <strong>311 767 9148</strong>. Verifica siempre el pago en tu app antes de confirmar la compra.</p>
+  </aside>
 </div>
 
 <script>
@@ -464,11 +490,58 @@ document.querySelectorAll('.hoodie-flip').forEach((card)=>{
   const rotate=modal.querySelector('#drop-gallery-rotate');
   const options=modal.querySelector('#drop-product-options');
   const sizeOptions=modal.querySelector('#drop-size-options');
-  const orderActions=modal.querySelector('#drop-order-actions');
-  const orderWhatsapp=modal.querySelector('#drop-order-whatsapp');
-  const orderInstagram=modal.querySelector('#drop-order-instagram');
   const orderNote=modal.querySelector('#drop-order-note');
+
   const sizes=['S','M','L','XL','XXL'];
+  const cart=[];
+  const cartLayer=document.getElementById('cart-layer');
+  const cartItems=document.getElementById('cart-items');
+  const cartCount=document.getElementById('cart-count');
+  const addCart=document.getElementById('drop-add-cart');
+  const orderActions=document.getElementById('drop-order-actions');
+  const openCart=()=>{cartLayer.classList.add('is-open');cartLayer.setAttribute('aria-hidden','false');};
+  const closeCart=()=>{cartLayer.classList.remove('is-open');cartLayer.setAttribute('aria-hidden','true');};
+  const renderCart=()=>{
+    cartCount.textContent=cart.reduce((n,x)=>n+x.qty,0);
+    if(!cart.length){cartItems.innerHTML='<p class="cart-empty">Tu carrito está vacío. Explora los Drops y agrega tus prendas favoritas.</p>';return;}
+    cartItems.innerHTML='';
+    cart.forEach((item,i)=>{
+      const row=document.createElement('div');row.className='cart-line';
+      const img=document.createElement('img');img.src=item.src;img.alt=item.product;
+      const info=document.createElement('div');
+      const h=document.createElement('h3');h.textContent=item.product;
+      const p=document.createElement('p');p.textContent=`${item.collection} · Talla ${item.size}`;
+      const actions=document.createElement('div');actions.className='cart-line-actions';
+      const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Restar cantidad');
+      const qty=document.createElement('span');qty.textContent=item.qty;
+      const plus=document.createElement('button');plus.type='button';plus.textContent='+';
+      const remove=document.createElement('button');remove.type='button';remove.textContent='Eliminar';remove.className='cart-remove';
+      minus.addEventListener('click',()=>{item.qty--;if(item.qty<=0)cart.splice(i,1);renderCart();});
+      plus.addEventListener('click',()=>{item.qty++;renderCart();});
+      remove.addEventListener('click',()=>{cart.splice(i,1);renderCart();});
+      actions.append(minus,qty,plus,remove);info.append(h,p,actions);row.append(img,info);cartItems.append(row);
+    });
+  };
+  document.getElementById('cart-open').addEventListener('click',openCart);
+  document.getElementById('cart-close').addEventListener('click',closeCart);
+  document.getElementById('cart-shade').addEventListener('click',closeCart);
+  document.getElementById('cart-checkout').addEventListener('click',()=>{
+    if(!cart.length){alert('Agrega al menos una prenda al carrito.');return;}
+    const lines=cart.map((x,i)=>`${i+1}. ${x.product}\nColección: ${x.collection}\nTalla: ${x.size}\nCantidad: ${x.qty}\nImagen: ${x.src.startsWith('data:')?'Imagen incluida en catálogo':x.src}`).join('\n\n');
+    const message=`Hola, F&S.COL. Quiero finalizar este pedido:\n\n${lines}\n\nPor favor confirmen disponibilidad, precio y envío. ¿Me comparten la información para pagar por Nequi al 311 767 9148?`;
+    window.open('https://wa.me/573117679148?text='+encodeURIComponent(message),'_blank','noopener');
+  });
+  addCart.addEventListener('click',()=>{
+    if(!items.length)return;
+    const product=items[index]?.alt||`${collectionName} · Diseño ${index+1}`;
+    const existing=cart.find(x=>x.collection===collectionName&&x.product===product&&x.size===selectedSize);
+    if(existing)existing.qty++;
+    else cart.push({collection:collectionName,product,size:selectedSize,qty:1,src:items[index].src});
+    renderCart();
+    addCart.textContent='AGREGADO AL CARRITO ✓';
+    setTimeout(()=>{addCart.textContent='AÑADIR AL CARRITO +';},1600);
+  });
+
   let items=[],index=0,activeCard=null,collectionName='',selectedSize='M';
   const getName=(card)=>card.querySelector('h3')?.textContent?.trim()||'Drops';
   const open=(card)=>{
@@ -484,47 +557,6 @@ document.querySelectorAll('.hoodie-flip').forEach((card)=>{
     modal.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
     render();
-  };
-  const orderMessage=()=>{
-    const product=items[index]?.alt||`${collectionName} · Diseño ${index+1}`;
-    return `Hola, F&S.COL. Quiero realizar un pedido:\nColección: ${collectionName}\nProducto: ${product}\nTalla: ${selectedSize}\n¿Me confirman disponibilidad y precio?`;
-  };
-  const copyOrderMessage=async()=>{
-    const message=orderMessage();
-    try{
-      if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(message);}
-      else{
-        const field=document.createElement('textarea');field.value=message;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();document.execCommand('copy');field.remove();
-      }
-      return true;
-    }catch(error){return false;}
-  };
-  const shareOrderWithImage=async(destination)=>{
-    const item=items[index];
-    if(!item)return;
-    const message=orderMessage();
-    try{
-      const response=await fetch(item.src);
-      const blob=await response.blob();
-      const extension=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg');
-      const safeName=`FYS-${collectionName.replace(/[^a-z0-9]+/gi,'-')}-diseno-${index+1}.${extension}`;
-      const file=new File([blob],safeName,{type:blob.type||'image/jpeg'});
-      if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],title:'Pedido F&S.COL',text:message});
-        orderNote.textContent='Imagen y datos del pedido compartidos. Selecciona '+(destination==='whatsapp'?'WhatsApp':'Instagram')+' en el menú de compartir si aparece.';
-        return;
-      }
-    }catch(error){
-      if(error?.name==='AbortError')return;
-    }
-    if(destination==='whatsapp'){
-      orderNote.textContent='Tu navegador no permite adjuntar la imagen automáticamente. Se abrirá WhatsApp con los datos; adjunta también la imagen del producto.';
-      window.open('https://wa.me/573117679148?text='+encodeURIComponent(message),'_blank','noopener');
-    }else{
-      const copied=await copyOrderMessage();
-      orderNote.textContent=copied?'Datos copiados. En Instagram pega el mensaje y adjunta la imagen del producto desde tu galería.':'En Instagram envía los datos del pedido y adjunta la imagen del producto desde tu galería.';
-      window.open('https://ig.me/m/fys.col','_blank','noopener');
-    }
   };
   const render=()=>{
     const hasItems=items.length>0;
@@ -542,8 +574,6 @@ document.querySelectorAll('.hoodie-flip').forEach((card)=>{
       name.textContent=items[index].alt.replace(/\s+/g,' ').slice(0,90)||`${collectionName} · Diseño ${index+1}`;
       sizeOptions.innerHTML='';
       sizes.forEach(size=>{const b=document.createElement('button');b.type='button';b.className='drop-size-option'+(size===selectedSize?' is-selected':'');b.textContent=size;b.setAttribute('aria-pressed',String(size===selectedSize));b.addEventListener('click',()=>{selectedSize=size;render();});sizeOptions.appendChild(b);});
-      orderWhatsapp.href='https://wa.me/573117679148?text='+encodeURIComponent(orderMessage());
-      orderNote.textContent='Al pedir, intenta compartir la imagen del producto junto con la colección, el diseño y la talla.';
     }else{
       count.textContent='NUEVA COLECCIÓN';
       name.textContent='Diseños en preparación';
@@ -566,8 +596,6 @@ document.querySelectorAll('.hoodie-flip').forEach((card)=>{
   prev.addEventListener('click',()=>step(-1));
   next.addEventListener('click',()=>step(1));
   rotate.addEventListener('click',()=>art.classList.toggle('is-rotated'));
-  orderWhatsapp.addEventListener('click',e=>{e.preventDefault();shareOrderWithImage('whatsapp');});
-  orderInstagram.addEventListener('click',e=>{e.preventDefault();shareOrderWithImage('instagram');});
   modal.querySelectorAll('[data-close-drop-gallery]').forEach(el=>el.addEventListener('click',close));
   document.addEventListener('keydown',e=>{
     if(!modal.classList.contains('is-open'))return;
