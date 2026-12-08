@@ -496,8 +496,35 @@ document.querySelectorAll('.hoodie-flip').forEach((card)=>{
       else{
         const field=document.createElement('textarea');field.value=message;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();document.execCommand('copy');field.remove();
       }
-      orderNote.textContent='Datos del pedido copiados. Pégalos en el chat de Instagram y envíalos.';
-    }catch(error){orderNote.textContent='En Instagram escribe la colección, el diseño y la talla seleccionada: '+selectedSize+'.';}
+      return true;
+    }catch(error){return false;}
+  };
+  const shareOrderWithImage=async(destination)=>{
+    const item=items[index];
+    if(!item)return;
+    const message=orderMessage();
+    try{
+      const response=await fetch(item.src);
+      const blob=await response.blob();
+      const extension=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+      const safeName=`FYS-${collectionName.replace(/[^a-z0-9]+/gi,'-')}-diseno-${index+1}.${extension}`;
+      const file=new File([blob],safeName,{type:blob.type||'image/jpeg'});
+      if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:'Pedido F&S.COL',text:message});
+        orderNote.textContent='Imagen y datos del pedido compartidos. Selecciona '+(destination==='whatsapp'?'WhatsApp':'Instagram')+' en el menú de compartir si aparece.';
+        return;
+      }
+    }catch(error){
+      if(error?.name==='AbortError')return;
+    }
+    if(destination==='whatsapp'){
+      orderNote.textContent='Tu navegador no permite adjuntar la imagen automáticamente. Se abrirá WhatsApp con los datos; adjunta también la imagen del producto.';
+      window.open('https://wa.me/573117679148?text='+encodeURIComponent(message),'_blank','noopener');
+    }else{
+      const copied=await copyOrderMessage();
+      orderNote.textContent=copied?'Datos copiados. En Instagram pega el mensaje y adjunta la imagen del producto desde tu galería.':'En Instagram envía los datos del pedido y adjunta la imagen del producto desde tu galería.';
+      window.open('https://ig.me/m/fys.col','_blank','noopener');
+    }
   };
   const render=()=>{
     const hasItems=items.length>0;
@@ -516,7 +543,7 @@ document.querySelectorAll('.hoodie-flip').forEach((card)=>{
       sizeOptions.innerHTML='';
       sizes.forEach(size=>{const b=document.createElement('button');b.type='button';b.className='drop-size-option'+(size===selectedSize?' is-selected':'');b.textContent=size;b.setAttribute('aria-pressed',String(size===selectedSize));b.addEventListener('click',()=>{selectedSize=size;render();});sizeOptions.appendChild(b);});
       orderWhatsapp.href='https://wa.me/573117679148?text='+encodeURIComponent(orderMessage());
-      orderNote.textContent='Por Instagram copiaremos los datos del pedido para que puedas pegarlos en el chat.';
+      orderNote.textContent='Al pedir, intenta compartir la imagen del producto junto con la colección, el diseño y la talla.';
     }else{
       count.textContent='NUEVA COLECCIÓN';
       name.textContent='Diseños en preparación';
@@ -539,7 +566,8 @@ document.querySelectorAll('.hoodie-flip').forEach((card)=>{
   prev.addEventListener('click',()=>step(-1));
   next.addEventListener('click',()=>step(1));
   rotate.addEventListener('click',()=>art.classList.toggle('is-rotated'));
-  orderInstagram.addEventListener('click',()=>{copyOrderMessage();});
+  orderWhatsapp.addEventListener('click',e=>{e.preventDefault();shareOrderWithImage('whatsapp');});
+  orderInstagram.addEventListener('click',e=>{e.preventDefault();shareOrderWithImage('instagram');});
   modal.querySelectorAll('[data-close-drop-gallery]').forEach(el=>el.addEventListener('click',close));
   document.addEventListener('keydown',e=>{
     if(!modal.classList.contains('is-open'))return;
