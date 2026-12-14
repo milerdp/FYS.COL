@@ -727,16 +727,39 @@ document.querySelectorAll('.hoodie-flip').forEach((card)=>{
  #fs-franelas-modal .fs-product.is-turned .fs-product-image{transform:rotateY(180deg);}
  #fs-franelas-modal .fs-product .fs-new{position:absolute;top:14px;left:14px;background:#050505;color:#fff;z-index:2;font-size:10px;font-weight:800;letter-spacing:.12em;padding:8px 12px;}
  #fs-franelas-modal .fs-product p{font-size:15px;line-height:1.25;font-weight:800;letter-spacing:.035em;text-transform:uppercase;padding:14px;margin:0;background:#fff;}
+ #fs-franelas-modal .fs-product-order{background:#fff;padding:0 14px 16px;display:grid;gap:10px;}
+ #fs-franelas-modal .fs-size-label{font-size:10px;font-weight:800;letter-spacing:.12em;color:#777;}
+ #fs-franelas-modal .fs-size-options{display:flex;gap:7px;flex-wrap:wrap;}
+ #fs-franelas-modal .fs-size-options button{background:#fff;border:1px solid #bbb;color:#111;min-width:38px;padding:9px 10px;font-weight:800;cursor:pointer;}
+ #fs-franelas-modal .fs-size-options button.is-selected{background:#080808;color:#fff;border-color:#080808;}
+ #fs-franelas-modal .fs-add-cart{background:#080808;color:#fff;border:0;padding:13px 12px;font-weight:800;letter-spacing:.07em;cursor:pointer;width:100%;}
+ #fs-franelas-modal .fs-add-feedback{font-size:11px;color:#277343;min-height:14px;margin:0;text-transform:none;letter-spacing:0;padding:0;background:transparent;}
  @media(max-width:760px){#fs-franelas-modal{padding:12px 12px 30px;}#fs-franelas-modal .fs-products{gap:14px;}#fs-franelas-modal .fs-product{flex:0 0 72vw;}#fs-franelas-modal .fs-product p{font-size:14px;}}`;
  document.head.appendChild(style);
  const modal=document.createElement('div');modal.id='fs-franelas-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Galería de franelas');
- modal.innerHTML='<div class="fs-modal-head"><div><p class="fs-kicker">F&S.COL · SPORT FIT</p><h2>Franelas</h2></div><button class="fs-close" aria-label="Cerrar galería">×</button></div><div class="fs-products">'+franelas.map(item=>'<article class="fs-product"><span class="fs-new">NEW IN</span><img class="fs-product-image" src="'+item.src+'" alt="Franela '+item.name+'"><p>'+item.name+'</p></article>').join('')+'</div>';
+ modal.innerHTML='<div class="fs-modal-head"><div><p class="fs-kicker">F&S.COL · SPORT FIT</p><h2>Franelas</h2></div><button class="fs-close" aria-label="Cerrar galería">×</button></div><div class="fs-products">'+franelas.map((item,i)=>'<article class="fs-product" data-franela-index="'+i+'"><span class="fs-new">NEW IN</span><img class="fs-product-image" src="'+item.src+'" alt="Franela '+item.name+'"><p>'+item.name+'</p><div class="fs-product-order"><span class="fs-size-label">SELECCIONA TU TALLA</span><div class="fs-size-options" aria-label="Talla de '+item.name+'">'+['S','M','L','XL'].map((size,j)=>'<button type="button" data-size="'+size+'" class="'+(size==='M'?'is-selected':'')+'" aria-pressed="'+(size==='M'?'true':'false')+'">'+size+'</button>').join('')+'</div><button type="button" class="fs-add-cart">AÑADIR AL CARRITO 🛒</button><p class="fs-add-feedback" aria-live="polite"></p></div></article>').join('')+'</div>';
  document.body.appendChild(modal);
  function close(){modal.classList.remove('is-open');document.body.style.overflow='';}
  tile.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();modal.classList.add('is-open');document.body.style.overflow='hidden';});
  modal.querySelector('.fs-close').addEventListener('click',close);
  modal.addEventListener('click',function(e){if(e.target===modal)close();});
- modal.querySelectorAll('.fs-product').forEach(card=>card.addEventListener('click',function(){card.classList.toggle('is-turned');}));
+ modal.querySelectorAll('.fs-product').forEach(card=>{
+   let selectedSize='M';
+   card.querySelectorAll('.fs-size-options button').forEach(button=>button.addEventListener('click',function(){
+     selectedSize=button.dataset.size;
+     card.querySelectorAll('.fs-size-options button').forEach(option=>{const active=option===button;option.classList.toggle('is-selected',active);option.setAttribute('aria-pressed',String(active));});
+   }));
+   card.querySelector('.fs-product-image').addEventListener('click',()=>card.classList.toggle('is-turned'));
+   card.querySelector('.fs-add-cart').addEventListener('click',function(){
+     const item=franelas[Number(card.dataset.franelaIndex)];
+     document.dispatchEvent(new CustomEvent('fys:add-to-cart',{detail:{collection:'Franelas Sport Fit',product:'Franela '+item.name,size:selectedSize,qty:1,src:item.src}}));
+     const feedback=card.querySelector('.fs-add-feedback');
+     feedback.textContent='¡Agregada al carrito! Talla '+selectedSize;
+     const button=card.querySelector('.fs-add-cart');
+     button.textContent='AGREGADA ✓';
+     setTimeout(()=>{button.textContent='AÑADIR AL CARRITO 🛒';},1400);
+   });
+ });
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
 })();
 </script>
